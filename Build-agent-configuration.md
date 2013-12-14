@@ -1,5 +1,6 @@
 ### Requirements
 * Java JRE
+* Qt 5.2.0 and a compiler (see README.md for build requirements)
 
 ### Installation
 Download the right package for your system
