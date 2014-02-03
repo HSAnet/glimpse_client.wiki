@@ -2,9 +2,9 @@ To contribute to Glimpse you have to create a **fork** of the repository. Use **
 
 ### Workflow
 * Fork private repo (all project members have read access)
-* Work (create branches, commit changes, ...)
+* Work (create branch, commit changes, ...)
 * Test your changes (!)
-* Create pull request (an admin will review and accept/reject)
+* Create pull request for branch (an admin will review and accept/reject)
 
 ### Fork Quickguide
 _Complete guide here, you should probably read this first: https://help.github.com/articles/fork-a-repo_
@@ -22,6 +22,7 @@ git fetch upstream
 git fetch upstream
 git merge upstream/master
 ```
+* After you are done with a feature: Create pull request on github for the branch (glimpse_x repository -> Pull Requests -> New pull request)
 
 ### Branches Quickguide
 Create branch:
@@ -32,7 +33,7 @@ $ git checkout mybranch
 # Makes "mybranch" the active branch
 ```
 
-Merge back:
+Merge back (this is normally not needed as you directly request the branch to be pulled into the glimpse repository):
 ```
 $ git checkout master
 # Makes "master" the active branch
