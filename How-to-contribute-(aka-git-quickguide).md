@@ -28,17 +28,18 @@ git merge upstream/master
 Create branch:
 ```
 $ git branch mybranch
-# Creates a new branch called "mybranch"
+# Creates a new local branch called "mybranch"
+$ git push origin mybranch
+# Pushes the branch to github
 $ git checkout mybranch
 # Makes "mybranch" the active branch
 ```
 
-Merge back (this is normally not needed as you directly request the branch to be pulled into the glimpse repository):
+Merge back via pull request, later you may delete the branch:
 ```
 $ git checkout master
-# Makes "master" the active branch
-$ git merge mybranch
-# Merges the commits from "mybranch" into "master"
 $ git branch -d mybranch
-# Deletes the "mybranch" branch
+# Deletes the local branch
+$ git push origin --delete mybranch
+# Deletes the remote branch
 ```
