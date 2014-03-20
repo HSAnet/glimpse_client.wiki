@@ -12,6 +12,5 @@ sudo -H -u glimpse /opt/glimpse/mplane
 ```
 
 Update glimpse regularly
-```
-TBD
-```
+* install cron-apt
+* add `install glimpse -y --force-yes --allow-unauthenticated` to `/etc/cron-apt/action.d/5-glimpse`
