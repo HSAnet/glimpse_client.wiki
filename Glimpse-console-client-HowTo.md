@@ -6,7 +6,7 @@ sudo apt-get install glimpse
 ```
 This installs glimpse and its dependencies (QT)
 
-First start
+First start (add --passive 1 to get passive probe, this is saved in the config)
 ```
 sudo -H -u glimpse /opt/glimpse/mplane
 ```
