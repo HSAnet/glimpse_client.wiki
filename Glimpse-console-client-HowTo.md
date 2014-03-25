@@ -8,7 +8,7 @@ This installs glimpse and its dependencies (QT)
 
 First start (add --passive 1 to get passive probe, this is saved in the config)
 ```
-sudo -H -u glimpse /opt/glimpse/mplane
+sudo -H -u glimpse /opt/glimpse/mplane --register <mail>
 ```
 
 Update glimpse regularly
