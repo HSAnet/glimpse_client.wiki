@@ -25,9 +25,9 @@ reboot
 
 Add respository and install glimpse
 ```
-deb http://debmirror.informatik.hs-augsburg.de/raspberrypi/ binary/
+deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/
 sudo apt-get update
-sudo apt-get install glimpse
+sudo apt-get install glimpse-console
 ```
 This installs glimpse and its dependencies (QT)
 
