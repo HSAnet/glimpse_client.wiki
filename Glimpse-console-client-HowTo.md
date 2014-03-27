@@ -5,11 +5,11 @@ deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/
 sudo apt-get update
 sudo apt-get install glimpse
 ```
-This installs glimpse and its dependencies (QT)
+This installs glimpse and its dependencies (QT). The first start after installation will fail due to no login data, therefore:
 
-First start (add --passive 1 to get passive probe, this is saved in the config)
 ```
 sudo -H -u glimpse /opt/glimpse/mplane --register <mail>
+sudo service glimpse-probe start
 ```
 
 Update glimpse regularly
@@ -30,12 +30,13 @@ deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/
 sudo apt-get update
 sudo apt-get install glimpse-console
 ```
-This installs glimpse and its dependencies (QT)
+This installs glimpse and its dependencies (QT). The first start after installation will fail due to no login data, therefore:
 
-First start (add --passive 1 to get passive probe, this is saved in the config)
 ```
 sudo -H -u glimpse /opt/glimpse/mplane --register <mail>
+sudo service glimpse-probe start
 ```
+
 Update glimpse regularly
 ```
 sudo apt-get install cron-apt
