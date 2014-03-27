@@ -1,7 +1,7 @@
 # Ubuntu
 Add respository and install glimpse
 ```
-deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/
+sudo echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" > /etc/apt/sources.list.d/glimpse.list
 sudo apt-get update
 sudo apt-get install glimpse
 ```
