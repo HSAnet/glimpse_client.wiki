@@ -1,7 +1,7 @@
 # Ubuntu
 Add respository and install glimpse
 ```
-sudo echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" > /etc/apt/sources.list.d/glimpse.list
+echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" | sudo tee /etc/apt/sources.list.d/glimpse.list
 sudo apt-get update
 sudo apt-get install glimpse
 ```
@@ -15,7 +15,7 @@ sudo service glimpse-probe start
 Update glimpse regularly
 ```
 sudo apt-get install cron-apt
-sudo echo "install glimpse -y --force-yes --allow-unauthenticated" > /etc/cron-apt/action.d/2-glimpse
+echo "install glimpse -y --force-yes --allow-unauthenticated" | sudo tee /etc/cron-apt/action.d/2-glimpse
 ```
 # Rasbian, Ubuntu ARM (for Beagle Bone / Raspberry Pi)
 
@@ -27,7 +27,7 @@ reboot
 
 Add respository and install glimpse
 ```
-deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/
+echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/"  | sudo tee /etc/apt/sources.list.d/glimpse.list
 sudo apt-get update
 sudo apt-get install glimpse-console
 ```
