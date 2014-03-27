@@ -27,6 +27,9 @@ sudo service glimpse-probe start
 
 
 # Rasbian, Ubuntu ARM (for Beagle Bone / Raspberry Pi)
+## Beagle Bone Ubuntu Installation
+http://elinux.org/Beagleboard:Ubuntu_On_BeagleBone_Black
+
 ## Install
 If not already installed:
 ```
