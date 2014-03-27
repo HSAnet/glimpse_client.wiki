@@ -13,9 +13,10 @@ sudo service glimpse-probe start
 ```
 
 Update glimpse regularly
-* install cron-apt
-* add `install glimpse -y --force-yes --allow-unauthenticated` to `/etc/cron-apt/action.d/2-glimpse`
-
+```
+sudo apt-get install cron-apt
+sudo echo "install glimpse -y --force-yes --allow-unauthenticated" > /etc/cron-apt/action.d/2-glimpse
+```
 # Rasbian, Ubuntu ARM (for Beagle Bone / Raspberry Pi)
 
 If not already installed:
