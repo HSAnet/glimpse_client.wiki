@@ -8,7 +8,7 @@ sudo apt-get install glimpse
 ```
 Long story short:
 ```
-echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y install glimpse
+echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse
 ```
 This installs glimpse and its dependencies (QT).
 
@@ -42,7 +42,7 @@ sudo apt-get install glimpse-console
 ```
 Long story short:
 ```
-echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/"  | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y install glimpse-console
+echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ raspberrypi/"  | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse-console
 ```
 This installs glimpse and its dependencies (QT).
 
