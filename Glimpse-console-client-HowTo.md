@@ -61,3 +61,8 @@ The first start after installation will fail due to no login data, therefore:
 sudo -H -u glimpse /opt/glimpse/mplane --register <mail>
 sudo service glimpse-probe start
 ```
+
+## BeagleBone with TP-Link WLAN (TL-WN725N V2)
+TODO write here how it really works, hint: http://forum.ubuntuusers.de/topic/problem-mit-usb-adapter-tp-link-tl-wn725n-v2/#post-5536902
+
+
