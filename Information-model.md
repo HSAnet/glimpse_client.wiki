@@ -1,55 +1,54 @@
 # Timing Information
-ma-timing-obj, one of
-- "ma-timing-periodic"
-- "ma-timing-calendar"
-- "ma-timing-one-off"
-- "ma-timing-immediate"
-- "ma-timing-ondemand"
+timing-obj, one of
+- "timing_periodic"
+- "timing_calendar"
+- "timing_one_off"
+- "timing_immediate"
+- "timing_ondemand"
 
 ```
-"ma-timing-periodic" : 
+"timing-periodic" : 
 {
-	"ma-periodic-start" : "datetime", // optional
-	"ma-periodic-end" : "datetime", // optional
-	"ma-periodic-interval" : "int"
+	"start" : "datetime", // optional
+	"end" : "datetime", // optional
+	"interval" : "int"
 }
 
-"ma-timing-calendar" : 
+"timing-calendar" : 
 {
-	"ma-calendar-start" : "datetime", // optional
-    "ma-calendar-end" : "datetime", // optional
-    "ma-calendar-months" : ["int"], // optional, default 1..12
-    "ma-calendar-weekdays" : [""], // optional, default Mon-Sun, possible values: Mon, Tue, Wed, Thu, Fri, Sat Sun
-    "ma-calendar-days" : ["int"], // optional, default 1..31
-    "ma-calendar-hours" : ["int"], // optional, default 1..24
-    "ma-calendar-minutes" : ["int"], // optional, default 0..59
-    "ma-calendar-seconds" : ["int"], // optional, default 0..59
-
+	"start" : "datetime", // optional
+	"end" : "datetime", // optional
+	"months" : ["int"], // optional, default 1..12
+	"weekdays" : [""], // optional, default Mon-Sun, possible values: Mon, Tue, Wed, Thu, Fri, Sat Sun
+	"days" : ["int"], // optional, default 1..31
+	"hours" : ["int"], // optional, default 1..24
+	"minutes" : ["int"], // optional, default 0..59
+	"seconds" : ["int"], // optional, default 0..59
 }
 
-"ma-timing-one-off" : 
+"timing-one-off" : 
 {
-	"ma-one-off-time" : "datetime"
+	"time" : "datetime"
 }
 
-"ma-timing-immediate"
+"timing-immediate"
 
-"ma-timing-ondemand"
+"timing-ondemand"
 ```
 
 Randomness: TBD
 
 # Pre-Configuration
 ```
-ma-preconfig-obj : 
+preconfig-obj : 
 {
-	"ma-instruction-channel" : {
-		"ma-channel-name" : "config-server",
-		"ma-channel-target" : "ip:port",
-		"ma-channel-certificate" : "xx",
-		"ma-channel-timing" : ma-timing-obj
+	"instruction_channel" : {
+		"name" : "config-server",
+		"target" : "ip:port",
+		"certificate" : "xx",
+		"timing" : timing-obj
 	},
-	"ma-agent-id" : "uuid"
+	"agent_id" : "uuid"
 }
 ```
 
@@ -57,22 +56,22 @@ ma-preconfig-obj :
 ```
 get_config request
 {
-	"session-id" : ""
+	"session_id" : ""
 }
 
 get_config response
 {
-	"ma-instruction-channel" : ma-channel-obj,
-	"ma-keepalive-channel" : ma-channel-obj,
-	"ma-config-channel" : ma-channel-obj
+	"instruction_channel" : channel-obj,
+	"keepalive_channel" : channel-obj,
+	"config_channel" : channel-obj
 }
 
-ma-channel-obj :
+channel_obj :
 {
-	"ma-channel-id" : "id",
-	"ma-channel-target" : "url",
-	"ma-channel-certificate" : "",
-	"ma-channel-timing" : ma-timing-obj
+	"id" : "id",
+	"target" : "url",
+	"certificate" : "",
+	"timing" : timing-obj
 }
 ```
 
@@ -123,45 +122,46 @@ Response on error
 
 # Instruction
 https://github.com/elnappo/glimpse_supervisor/blob/master/supervisor/command/models.py
+
 ```
 instruction GET request
 {
-	"session-id" : ""
+	"session_id" : ""
 }
 
 instruction GET response
 {
-	"ma-tasks" : [ ma-task-obj ],
-	"ma-report-channels" : [ ma-channel-obj ],
-	"ma-schedules" : [ ma-schedule-obj ]
+	"tasks" : [ task_obj ],
+	"report_channels" : [ channel_obj ],
+	"schedules" : [ schedule_obj ]
 }
 
-ma-task-obj : 
+task_obj : 
 {
-	"ma-task-id" : "id",
-	"ma-task-method" : "",
-	"ma-task-options" : {}
+	"id" : "id",
+	"method" : "",
+	"options" : {}
 }
 
-ma-channel-obj :
+channel_obj :
 {
-	"ma-channel-id" : "id",
-	"ma-channel-target" : "url",
-	"ma-channel-certificate" : "",
-	"ma-channel-timing" : ma-timing-obj
+	"id" : "id",
+	"target" : "url",
+	"certificate" : "",
+	"timing" : timing-obj
 }
 
-ma-schedule-obj :
+schedule_obj :
 {
-	"ma-schedule-id" : "id",
-	"ma-schedule-timing" : ma-timing-obj,
-	"ma-schedule-task-id" : "id",
-	"ma-schedule-report-channel-id" : "id",
-	"expected-results" : "",
-	"on-success" : "",
-	"on-failure" : "",
-	"on-error" : "",
-	"schedule-on-receive" : "bool",
+	"id" : "id",
+	"timing" : timing-obj,
+	"task_id" : "id",
+	"report_channel_id" : "id",
+	"expected_results" : "",
+	"on_success" : "",
+	"on_failure" : "",
+	"on_error" : "",
+	"schedule_on_receive" : "bool",
 	"preconditions" :
 	{
 		"is_android" : "bool",
@@ -191,8 +191,8 @@ Suppressions: TBD
 keepalive
 {
 	"type" : "keepalive",
-	"session-id" : "uuid",
-	"src-port" : "int"
+	"session_id" : "uuid",
+	"src_port" : "int"
 }
 ```
 
@@ -206,25 +206,26 @@ TBD
 ```
 send_results request
 {
-	"session-id" : "uuid",
-	"ma-report-tasks" : [ ma-report-task-obj ]
+	"session_id" : "uuid",
+	"report_tasks" : [ report-task-obj ]
 
 }
 
-ma-report-task-obj : 
+report_task_obj : 
 {
-	"ma-report-date" : "datetime",
-	"ma-version" : "",
-	"ma-task-id" : "uuid",
-	"ma-results : [ ma-result-obj ]
+	"report_date" : "datetime",
+	"version" : "",
+	"task_id" : "uuid",
+	"results : [ result_obj ]
 }
 
-ma-result-obj :
+result_obj :
 {
-	"ma-result-date" : "datetime",
-	"ma-probe-results" : {},
-	"ma-peer-results" : {}, 
-        "ma-measurement-uuid" : "uuid"
+	"start_date_time" : "datetime",
+	"end_date_time" : "datetime",
+	"probe_results" : {},
+	"peer_results" : {}, 
+	"measurement_uuid" : "uuid"
 }
 ```
 
