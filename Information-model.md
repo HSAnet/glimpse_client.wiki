@@ -231,7 +231,7 @@ https://github.com/HSAnet/glimpse_repository/blob/master/repository/reports/mode
 ## UDP Ping
 ```
 {
-	[ms]
+	[us]
 }
 ```
 
