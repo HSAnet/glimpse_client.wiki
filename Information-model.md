@@ -164,18 +164,8 @@ schedule_obj :
 	"schedule_on_receive" : "bool",
 	"preconditions" :
 	{
-		"is_android" : "bool",
-		"is_ios" : "bool",
-		"is_windows" : "bool",
-		"is_linux" : "bool",
-		"is_macosx" : "bool",
-		"is_phone" : "bool",
-		"is_tablet" : "bool",
-		"is_pc" : "bool",
-		"has_gui" : "bool",
 		"on_cellular" : "bool",
 		"on_wire" : "bool",
-		"on_wireless" : "bool",
 		"on_wireless" : "bool",
 		"on_location" : "",
 		"on_location_radius" : "int"
