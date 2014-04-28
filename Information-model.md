@@ -264,3 +264,19 @@ https://github.com/HSAnet/glimpse_repository/blob/master/repository/reports/mode
 	"receiving_speed" : int
 }
 ```
+
+## Traceroute
+```
+{
+	"hop": string,
+	"pings":
+	[
+		{
+			"response": int,
+			"rtt": int
+		},
+	...
+	],
+	"ttl": int
+}
+```
