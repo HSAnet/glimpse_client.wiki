@@ -6,7 +6,7 @@
 
 ## Webserver configuration
 https://bettercrypto.org/static/applied-crypto-hardening.pdf
-### Moduls
+### Modules
 * SPDY (https://developers.google.com/speed/spdy/mod_spdy/)
 * PageSpeed? (https://developers.google.com/speed/pagespeed/module?hl=de)
 
