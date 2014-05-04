@@ -5,7 +5,10 @@
 * Header always set Strict-Transport-Security "max-age=31536000"
 
 ## Webserver configuration
-https://bettercrypto.org/static/applied-crypto-hardening.pdf###
+https://bettercrypto.org/static/applied-crypto-hardening.pdf
+### Moduls
+* SPDY (https://developers.google.com/speed/spdy/mod_spdy/)
+* PageSpeed? (https://developers.google.com/speed/pagespeed/module?hl=de)
 
 ### HTTP
 * redirect with 301 (Moved Permanently) to https
