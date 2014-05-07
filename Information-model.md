@@ -131,9 +131,9 @@ instruction GET request
 
 instruction GET response
 {
-	"tasks" : [ task_obj ],
-	"report_channels" : [ channel_obj ],
-	"schedules" : [ schedule_obj ]
+	"tasks" : [ task_obj_id ],
+	"report_channels" : [ channel_obj_id ],
+	"schedules" : [ schedule_obj_id ]
 }
 
 task_obj : 
