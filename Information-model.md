@@ -194,28 +194,18 @@ TBD
 
 # Reporting Information
 ```
-send_results request
+results request
 {
-	"session_id" : "uuid",
-	"report_tasks" : [ report-task-obj ]
+	"objects": [result_obj,]
 
 }
 
-report_task_obj : 
-{
-	"report_date" : "datetime",
-	"version" : "",
-	"task_id" : "uuid",
-	"results : [ result_obj ]
-}
 
 result_obj :
 {
 	"start_date_time" : "datetime",
 	"end_date_time" : "datetime",
-	"probe_results" : {},
-	"peer_results" : {}, 
-	"measurement_uuid" : "uuid"
+	"results" : {}
 }
 ```
 
