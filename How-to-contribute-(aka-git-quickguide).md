@@ -43,3 +43,11 @@ $ git branch -d mybranch
 $ git push origin --delete mybranch
 # Deletes the remote branch
 ```
+
+### Commit message format
+
+Taken from the git-commit(1) man page:
+> Though not required, it’s a good idea to begin the commit message with a single short (less than
+> 50 character) line summarizing the change, followed by a blank line and then a more thorough
+> description. The text up to the first blank line in a commit message is treated as the commit
+> title, and that title is used throughout Git.
