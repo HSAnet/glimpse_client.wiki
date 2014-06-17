@@ -205,6 +205,8 @@ result_obj :
 {
 	"start_date_time" : "datetime",
 	"end_date_time" : "datetime",
+        "ips" : [""],
+        "cpu_usage" : "float",
 	"results" : {}
 }
 ```
