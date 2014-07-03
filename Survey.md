@@ -72,6 +72,17 @@
 					"survey_question_skipable": true
 				},
 				{
+					"survey_question_id": 5,
+					"survey_question_title": "Meet weight",
+					"survey_question_question": "How heavy should your meet be?",
+					"survey_question_type": 5, //range of numbers
+					"survey_question_range_min": 50,
+					"survey_question_range_max": 5000,
+					"survey_question_range_step": 25,
+					"survey_question_range_entity": "gram", // optional information
+					"survey_question_skipable": true
+				},
+				{
 					...
 				}
 
@@ -110,6 +121,10 @@
 		{
 			"survey_question_id": 4,
 			"survey_question_answer_range_value": 35	//percent
+		},
+		{
+			"survey_question_id": 5,
+			"survey_question_answer_range_number_of_steps": 135 //result = range_min + range_step * range_number_of_steps
 		}
 	],
 	"survey_feedback": "tasted really fine"
