@@ -1,6 +1,17 @@
 # Survey
 
+Every survey could have multiple pages with multiple questions.
+There are 5 different types of questions:
+
+* 1 - single choice
+* 2 - multiple choice
+* 3 - open question
+* 4 - range (percent)
+* 5 - range (min max)
+
 ## server protocol
+
+This is the protocol sent to the client.
 
 ```
 {
@@ -99,12 +110,18 @@
 
 ## result protocol
 
+This is the protocol sent by the client back to the server.
+
 ```
 {
 	"survey_id": 42,
 	"survey_result": [
 		{
 			"survey_question_id": 1,
+			"survey_question_answer": 1
+		},
+		{
+			"survey_question_id": 2,
 			"survey_question_answer": [
 				{
 					"answer_id": 1
