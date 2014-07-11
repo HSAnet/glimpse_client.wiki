@@ -9,6 +9,10 @@ There are 5 different types of questions:
 * 4 - range (percent)
 * 5 - range (min max)
 
+This is the protocol structure.
+
+![structure](https://github.com/HSAnet/glimpse_client/raw/gh-pages/images/wiki/survey/survey_protocol_level_eng.png)
+
 ## server protocol
 
 This is the protocol sent to the client.
