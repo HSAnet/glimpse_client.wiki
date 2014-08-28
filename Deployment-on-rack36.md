@@ -30,13 +30,14 @@ Pull and build
     $ make VIRTUALENV_PYTHON_BINARY=python3
     $ cd ..
     $ sudo chown www-data:www-data ../dashboard -R
-    $ echo production | sudo -u www-data tee .target
-    $ sudo -u www-data git submodule init
-    $ sudo -u www-data git submodule update
-    $ sudo -u www-data bin/python manage.py createsuperuser
-    $ sudo -u www-data bin/python manage.py makemigrations
-    $ sudo -u www-data bin/python manage.py migrate
-    $ sudo -u www-data bin/python manage.py loaddata data.json
-    $ sudo -u www-data bin/python manage.py collectstatic
+    $ sudo -u www-data -s
+    $ echo production > .target
+    $ git submodule init
+    $ git submodule update
+    $ bin/python manage.py createsuperuser
+    $ bin/python manage.py makemigrations
+    $ bin/python manage.py migrate
+    $ bin/python manage.py loaddata data.json
+    $ bin/python manage.py collectstatic
     $ sudo /etc/init.d/dashboard restart
     $ sudo /etc/init.d/nginx restart
