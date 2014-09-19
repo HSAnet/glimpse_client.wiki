@@ -51,3 +51,10 @@ Taken from the git-commit(1) man page:
 > 50 character) line summarizing the change, followed by a blank line and then a more thorough
 > description. The text up to the first blank line in a commit message is treated as the commit
 > title, and that title is used throughout Git.
+
+### Writing a measurement
+
+* prepare(): check definition and own preconditions (true on success, false on failure)
+* start(): start measurement (true on success, false on failure), continue asynchronously
+* errors: use setErrorString(QString) in prepare and start and return false (synchronous), use emit error(QString) if something goes wrong after start (asynchronous)
+* result(): return a Result(QVariant), if you have a glimpse-measurement-peer use Result(QVariant, QUuid) to identify the have an identification of the results for both sides
