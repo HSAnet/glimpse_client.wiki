@@ -8,6 +8,11 @@ Example
 
     > sudo docker build -t glimpse/dashboard:v1 .
 
+## Starting
+On the first run you use run. Later on, if the container has data you need after a restart/stop, you should use start:
+
+    > sudo docker start glimpse/database:v1
+
 ## database
 Start this one first
 
@@ -29,7 +34,7 @@ After a pull you have to run collectstatic, makemigrations and migrate:
 
 Normal start:
 
-    > sudo docker run --rm --name dashboard --link postgres:pg glimpse/dashboard:v1
+    > sudo docker run --name dashboard --link postgres:pg glimpse/dashboard:v1
 
 ## nginx
 Start this one last
