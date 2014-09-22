@@ -20,6 +20,7 @@ First start: Run migrate and loaddata to fill database:
 
     > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
     > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 -v <path-to-data.json>:/var/www/dashboard/data.json /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
+    > sudo docker run --rm  -v <path-to-data.json>:/var/www/dashboard/data.json --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
 
 After a pull you have to run collectstatic, makemigrations and migrate:
 
