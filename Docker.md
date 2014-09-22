@@ -11,7 +11,7 @@ Example
 ## database
 Start this one first
 
-    > sudo docker run --name postgres glimpse/database:v1
+    > sudo docker run --name postgres glimpse/postgres:v1
 
 If the database is empty you have to fill it with the help of the dashboard-container
 
