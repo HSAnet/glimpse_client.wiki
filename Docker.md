@@ -9,7 +9,7 @@ Example
     > sudo docker build -t glimpse/dashboard:v1 .
 
 ## Starting
-On the first run you use run. Later on, if the container has data you need after a restart/stop, you should use start:
+On the first run you use the RUN command. Later on, if the container has data you need after a restart/stop, you should use START:
 
     > sudo docker start glimpse/database:v1
 
