@@ -16,7 +16,7 @@ On the first run you use the RUN command. Later on, if the container has data yo
 ## database
 Start this one first
 
-    > sudo docker run -d --name database glimpse/database:v1
+    > sudo docker run -d -p 5432:5432 --name database glimpse/database:v1
 
 If the database is empty you have to fill it with the help of the dashboard-container
 
