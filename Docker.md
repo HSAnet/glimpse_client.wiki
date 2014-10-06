@@ -16,30 +16,32 @@ On the first run you use the RUN command. Later on, if the container has data yo
 ## database
 Start this one first
 
-    > sudo docker run --name postgres glimpse/postgres:v1
+    > sudo docker run -d --name database glimpse/database:v1
 
 If the database is empty you have to fill it with the help of the dashboard-container
 
 ## dashboard
 First start: Run migrate and loaddata to fill database:
 
-    > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
-    > sudo docker run --rm  -v <path-to-data.json>:/var/www/dashboard/data.json --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
+    > sudo docker run --rm  -v <path-to-data.json>:/var/www/dashboard/data.json glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
 
 After a pull you have to run collectstatic, makemigrations and migrate:
 
-    > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py collectstatic  
-    > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py makemigrations'
-    > sudo docker run --rm --link postgres:pg glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && yes | bin/python manage.py collectstatic  
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py makemigrations'
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
 
 Normal start:
 
-    > sudo docker run --name dashboard --link postgres:pg glimpse/dashboard:v1
+    > sudo docker run -d --name dashboard glimpse/dashboard:v1
 
-## nginx
-Start this one last
+## supervisor, distributor, repository
 
-    > sudo docker run -p 80:80 --volumes-from dashboard -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ glimpse/nginx:v1
+Nginx has to be started after \<project\>.
+
+    > sudo docker run --name <project> glimpse/<project>:v1
+    > sudo docker run -d -p 80:80 -p 443:443 --volumes-from <project> -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ glimpse/nginx:v1
 
 
 
