@@ -24,7 +24,7 @@ If the database is empty you have to fill it with the help of the dashboard-cont
 First start: Run migrate and loaddata to fill database:
 
     > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
-    > sudo docker run --rm  -v <path-to-data.json>:/var/www/dashboard/data.json glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
+    > sudo docker run --rm -v <path-to-data.json>:/var/www/dashboard/data.json glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
 
 After a pull you have to run collectstatic, makemigrations and migrate:
 
@@ -40,7 +40,7 @@ Normal start:
 
 Nginx has to be started after \<project\>.
 
-    > sudo docker run --name <project> glimpse/<project>:v1
+    > sudo docker run -d --name <project> glimpse/<project>:v1
     > sudo docker run -d -p 80:80 -p 443:443 --volumes-from <project> -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ glimpse/nginx:v1
 
 
