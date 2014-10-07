@@ -28,7 +28,7 @@ First start: Run migrate and loaddata to fill database:
 
 After a pull you have to run collectstatic, makemigrations and migrate:
 
-    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && yes | bin/python manage.py collectstatic  
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && yes | bin/python manage.py collectstatic' 
     > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py makemigrations'
     > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
 
