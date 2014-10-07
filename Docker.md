@@ -2,6 +2,8 @@
 
 ## Building
 
+Before building images for dashboard, supervisor, distributor and repository, make sure the information provided by the `production.py` files are correct.
+ 
     > sudo docker build -t <repo>/<name>:<tag> .
 
 Example
@@ -28,7 +30,7 @@ First start: Run migrate and loaddata to fill database:
 
 After a pull you have to run collectstatic, makemigrations and migrate:
 
-    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && yes | bin/python manage.py collectstatic' 
+    > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py collectstatic <<< yes'
     > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py makemigrations'
     > sudo docker run --rm glimpse/dashboard:v1 /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
 
@@ -38,10 +40,10 @@ Normal start:
 
 ## supervisor, distributor, repository
 
-Nginx has to be started after \<project\>.
+Nginx has to be started after `<project>`. Make sure you have all the right keys and certificates, otherwise nginx won't run.
 
     > sudo docker run -d --name <project> glimpse/<project>:v1
-    > sudo docker run -d -p 80:80 -p 443:443 --volumes-from <project> -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ glimpse/nginx:v1
+    > sudo docker run -d -p 80:80 -p 443:443 --volumes-from <project> -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ -v <path-to-keys>:/srv/keys glimpse/nginx:v1
 
 
 
