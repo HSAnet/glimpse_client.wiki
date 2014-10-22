@@ -45,5 +45,18 @@ Nginx has to be started after `<project>`. Make sure you have all the right keys
     > sudo docker run -d --name <project> glimpse/<project>:v1
     > sudo docker run -d -p 80:80 -p 443:443 --volumes-from <project> -v <path-to-nginx-sites>:/etc/nginx/sites-enabled/ -v <path-to-keys>:/srv/keys glimpse/nginx:v1
 
+## nginx
 
+The nginx docker files contain server configs for all apps, i.e. for dashboard, distributor, repository and supervisor.
+Before building the nginx image, make sure to exclude, e.g. .dockerignore file, the server configs not needed for the specific server.
 
+**Example:**
+
+Let's say the server is to run only dashboard and distributor.
+Before building the nginx docker image, the configs for repository and supervisor should therefore be excluded, otherwise there might be errors.
+
+    > cd glimpse_server/docker_nginx
+    > echo nginx/repository > .dockerignore
+    > echo nginx/supervisor >> .dockerignore
+
+    > docker build -t glimpse/nginx:v1 .
