@@ -20,7 +20,18 @@ Start this one first
 
     > sudo docker run -d -p 5432:5432 --name database glimpse/database:v1
 
-If the database is empty you have to fill it with the help of the dashboard-container
+If the database is empty you have to fill it with the help of the dashboard-container.
+
+### Using a separate data volume
+
+You might want to separate PostgreSQL's data from the its application by using a [data volume](https://docs.docker.com/userguide/dockervolumes/).
+First you will need to create a container which stores this data:
+
+    > docker run -v /var/lib/postgresql/9.3/main --name database-data busybox
+
+Next, you need to run the database container and include the database-data volume:
+
+    > docker run -d -p 5432:5432 --volumes-from database-data --name database glimpse/database:v1
 
 ## dashboard
 First start: Run migrate and loaddata to fill database:
