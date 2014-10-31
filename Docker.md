@@ -57,3 +57,13 @@ Before running the nginx docker container, the configs for repository and superv
 
     > rm ~/glimpse_server/docker_nginx/nginx/{repository,supervisor}
     > docker run -d -p 80:80 -p 443:443 --volumes-from dashboard --volumes-from distributor -v ~/glimpse_server/docker_nginx/nginx:/etc/nginx/sites-enabled/ -v <path-to-keys>:/srv/keys glimpse/nginx
+
+## Putting it all together
+
+In the [glimpse_server](https://github.com/HSAnet/glimpse_server) repository there are two scripts, [nginx_dashboard_distributor.sh](https://github.com/HSAnet/glimpse_server/blob/master/nginx_dashboard_distributor.sh) and [nginx_supervisor_repository.sh](https://github.com/HSAnet/glimpse_server/blob/master/nginx_supervisor_repository.sh).
+They make sure that old containers are stopped and removed, and afterwards start the containers in the right order.
+
+Remember the following things
+* the glimpse_server repository must lie in the user's home directory
+* deployment keys must lie in the `/srv/keys` directory
+* always use the `latest` tag on docker images, if necessary run `docker tag glimpse/<project>:<version> glimpse/<project>` which will tag a specific image
