@@ -28,12 +28,6 @@ First start: Run migrate and loaddata to fill database:
     > sudo docker run --rm glimpse/dashboard /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
     > sudo docker run --rm -v <path-to-data.json>:/var/www/dashboard/data.json glimpse/dashboard /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py loaddata data.json'
 
-After a pull you have to run collectstatic, makemigrations and migrate:
-
-    > sudo docker run --rm glimpse/dashboard /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py collectstatic <<< yes'
-    > sudo docker run --rm glimpse/dashboard /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py makemigrations'
-    > sudo docker run --rm glimpse/dashboard /bin/bash -c 'cd /var/www/dashboard && bin/python manage.py migrate'
-
 Normal start:
 
     > sudo docker run -d --name dashboard glimpse/dashboard
@@ -67,3 +61,28 @@ Remember the following things
 * the glimpse_server repository must lie in the user's home directory
 * deployment keys must lie in the `/srv/keys` directory
 * always use the `latest` tag on docker images, if necessary run `docker tag glimpse/<project>:<version> glimpse/<project>` which will tag a specific image
+
+## SSH and service updates
+Use
+
+    > ssh -i ~/glimpse_rsa root@$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' <container_name>)
+
+to connect into a container. The glimpse_rsa key is in the glimpse_private repository.
+
+To update something
+
+    > cd /var/www/glimpse_{service}
+    > git pull --recurse-submodules
+    > source bin/activate
+    > python manage.py collectstatic
+
+For dashboard:
+
+    > python manage.py makemigrations
+    > python manage.py migrate
+
+Don't forget to check in new migration files!
+
+Restart service
+
+    > sv restart {service}
