@@ -2,13 +2,13 @@
 ## Install
 Add respository and install glimpse
 ```
-echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" | sudo tee /etc/apt/sources.list.d/glimpse.list
+echo "https://distributor.measure-it.net/packages/" | sudo tee /etc/apt/sources.list.d/glimpse.list
 sudo apt-get update
 sudo apt-get install glimpse
 ```
 Long story short:
 ```
-echo "deb http://debmirror.informatik.hs-augsburg.de/ubuntu/ binary/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse
+echo "https://distributor.measure-it.net/packages/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse
 ```
 This installs glimpse and its dependencies (QT).
 
