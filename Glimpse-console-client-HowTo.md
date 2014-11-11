@@ -2,13 +2,13 @@
 ## Install
 Add respository and install glimpse
 ```
-echo "https://distributor.measure-it.net/packages/" | sudo tee /etc/apt/sources.list.d/glimpse.list
+echo "http://distributor.measure-it.net/packages/ ubuntu-trusty/" | sudo tee /etc/apt/sources.list.d/glimpse.list
 sudo apt-get update
-sudo apt-get install glimpse
+sudo apt-get install glimpse-console
 ```
 Long story short:
 ```
-echo "https://distributor.measure-it.net/packages/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse
+echo "http://distributor.measure-it.net/packages/ ubuntu-trusty/" | sudo tee /etc/apt/sources.list.d/glimpse.list && sudo apt-get update && sudo apt-get -y --force-yes install glimpse-console
 ```
 This installs glimpse and its dependencies (QT).
 
