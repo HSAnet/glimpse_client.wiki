@@ -1,3 +1,5 @@
+Based on https://bitbucket.org/verateam/vera/wiki/Rules
+
 Rules
 =====
 
