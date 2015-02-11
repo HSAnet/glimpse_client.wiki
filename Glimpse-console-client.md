@@ -2,7 +2,7 @@
 ```
 http://distributor.measure-it.net/packages/ ubuntu-trusty/ 
 http://distributor.measure-it.net/packages/ debian-jessie/
-http://distributor.measure-it.net/packages/  rpi-raspbian-jessie/
+http://distributor.measure-it.net/packages/ rpi-raspbian-jessie/
 ```
 
 # Ubuntu
