@@ -10,13 +10,13 @@ List of tests we have and test we don't have yet.
 ## Timings etc.
 - PeriodicTiming
 - CalendarTiming
-- ~~OnOffTiming~~
+- OnOffTiming
 - ~~ImmediateTiming~~
 - ~~TimingFactory~~
 - ~~Timer~~
 
 ## Scheduling
-- ~~Scheduler~~
+- Scheduler
 - ~~TaskExecutor~~
 - ~~TaskValidator~~
 - ~~SchedulerStorage~~
