@@ -337,7 +337,11 @@ avoid common pitfalls and makes the code visually more uniform.
 
 ~~~~ {.example}
 if (x) foo();     // bad style
-if (x) { foo(); } // OK
+if (x) { foo(); } // bad style
+if (x)
+{
+    foo();
+} // OK
 
 if (x)
     foo();        // again bad style
